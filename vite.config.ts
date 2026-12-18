@@ -10,7 +10,7 @@ export default defineConfig({
     },
   },
   optimizeDeps: {
-    include: ["@solidjs/start > source-map-js"],
+    include: ["@solidjs/start > source-map-js", "@solidjs/start > error-stack-parser"],
   },
   plugins: [solidStart({ ssr: false, middleware: "./src/middleware.ts" }), nitro(), tailwindcss()],
 });
