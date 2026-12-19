@@ -4,28 +4,28 @@ import { Index, type JSX, mergeProps, splitProps } from "solid-js";
 
 import { cn } from "~/lib/utils";
 
-interface AccordionClass {
+type AccordionClass = {
   root?: string;
   item?: string;
   trigger?: string;
   indicator?: string;
   content?: string;
   body?: string;
-}
+};
 
-export interface AccordionItemType {
+export type AccordionItemType = {
   value: string;
   title: string | JSX.Element;
   content: string | JSX.Element | ((itemState: AccordionItemState) => JSX.Element);
   disabled?: boolean;
-}
+};
 
 export type AccordionItemState = ReturnType<typeof useAccordionItemContext>;
 
-export interface AccordionProps extends Omit<AccordionArk.RootBaseProps, "class"> {
+export type AccordionProps = Omit<AccordionArk.RootBaseProps, "class"> & {
   items: Array<AccordionItemType>;
   classes?: AccordionClass;
-}
+};
 
 export function Accordion(rawProps: AccordionProps) {
   const props = mergeProps({ lazyMount: true, multiple: true }, rawProps);
