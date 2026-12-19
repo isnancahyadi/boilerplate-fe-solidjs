@@ -41,6 +41,7 @@
     "usage": "Usage",
     "accordionTitle": "Accordion",
     "accordionDescription": "Vertical/horizontal accordion built on Ark UI with automatic accessibility and open/close animation.",
+    "demoHorizontal": "Live demo (horizontal)",
     "devOnlyNotice": "This page is only available in local development (pnpm dev) and is not deployed to servers."
   }
 }

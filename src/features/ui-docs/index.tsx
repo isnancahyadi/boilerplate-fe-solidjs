@@ -61,6 +61,11 @@ export default function UiDocsPage() {
         </div>
 
         <div class="space-y-2">
+          <h3 class="text-sm font-medium text-foreground">{t("uiDocs.demoHorizontal")}</h3>
+          <Accordion items={DEMO_ACCORDION_ITEMS} orientation="horizontal" classes={{ root: "h-72" }} />
+        </div>
+
+        <div class="space-y-2">
           <h3 class="text-sm font-medium text-foreground">{t("uiDocs.usage")}</h3>
           <pre class="overflow-x-auto rounded-md bg-muted p-3 text-xs leading-relaxed">
             <code>{ACCORDION_SNIPPET}</code>

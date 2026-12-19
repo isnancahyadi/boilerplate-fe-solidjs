@@ -41,6 +41,7 @@
     "usage": "Cara pakai",
     "accordionTitle": "Accordion",
     "accordionDescription": "Accordion vertical/horizontal berbasis Ark UI dengan aksesibilitas dan animasi buka/tutup otomatis.",
+    "demoHorizontal": "Demo langsung (horizontal)",
     "devOnlyNotice": "Halaman ini hanya tersedia di pengembangan lokal (pnpm dev) dan tidak di-deploy ke server."
   }
 }
