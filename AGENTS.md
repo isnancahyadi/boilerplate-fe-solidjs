@@ -15,8 +15,8 @@ Before editing files for a substantial task:
 
 # AI Agent & Contributor Rules — SolidStart Frontend Boilerplate
 
-> **Versi Dokumen**: 1.2.5 (Boilerplate Baseline + On-Demand Ark UI Docs Fetching)
-> **Tanggal Efektif**: 6 November 2026
+> **Versi Dokumen**: 1.3.0 (Penghapusan solid-zustand → `createStore` SolidJS Native)
+> **Tanggal Efektif**: 19 Desember 2026
 > **Status**: Active Baseline — Living Document (Adaptif & Updatable via Protokol §7)
 > **Dokumen Terkait**: [`PRD.md`](./PRD.md) · [`ARCHITECTURE.md`](./ARCHITECTURE.md) · [`DESIGN.md`](./DESIGN.md) · [`API.md`](./API.md) · [`DEPLOYMENT.md`](./DEPLOYMENT.md)
 > **Pemilik / Maintainer**: Developer (Personal / Team Project)
@@ -312,7 +312,7 @@ _Contoh commit valid:_
 ## 3. Pola Wajib (Ringkasan)
 
 - **API 3 lapis:** `endpoint/` → `api/` → `service/` per fitur di `features/[fitur]/lib/data/`, ditambah `query-keys/` (key TanStack Query) dan `mock/` (data dummy selama API belum ada). Seluruh endpoint data bersama untuk opsi dropdown (seperti endpoint `/all/` yang mengembalikan `Array<T>`) wajib ditempatkan di `src/lib/data/` (global data layer). Payload mutation create/update wajib di-infer dari skema Valibot (`InferInput`); return types di-unwrap strictly-typed via `MutationProps<ResponseType>`. Komponen hanya import dari `service/` (atau hook `*Mock` dari `mock/` sementara API belum siap).
-- **State:** server state → TanStack Query; sesi → Zustand (`src/stores/`); event lintas komponen → Context.
+- **State:** server state → TanStack Query; sesi → Solid Store (`createStore`, `src/stores/`); event lintas komponen → Context.
 - **Form:** Valibot schema dulu → Formisch form; create & update disatukan satu file (kecuali tampilan berbeda); error validasi inline (bukan Toast); `appendFormData()` untuk FormData; proteksi pending state menyeluruh (submit, tombol aksi sekunder, dan field input via `<fieldset disabled>`).
 - **i18n:** semua teks UI via `t()`; tambah key di `en/` **dan** `id/`.
 - **Permission:** `parsePermission(module).includes(action)`; **sembunyikan** (bukan disable) tombol aksi tanpa izin.
@@ -614,6 +614,7 @@ Dokumen `AGENTS.md` berstatus **Approved Baseline — Living Document**. Dokumen
 
 | Versi     | Tanggal    | Inisiator / Maintainer   | Ringkasan Perubahan & Catatan                                                                                                                                                                                                                                                                                                                                                                                                            |
 | :-------- | :--------- | :----------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **1.3.0** | 19 Des 2026 | Developer & AI Assistant | **Penghapusan `solid-zustand` & Migrasi State Sesi ke `createStore` Bawaan SolidJS (§3)**:<br>• Menghapus dependency `solid-zustand` + `zustand` dari `package.json` (adapter tidak terurus: rilis terakhir Des 2025, peer `solid-js ^1.6.0`, belum kompatibel Solid 2)<br>• State sesi global di `src/stores/` kini dibangun dengan `createStore` bawaan Solid (`solid-js/store`) dan diekspor sebagai state reaktif + fungsi aksi (bukan hook `use[Nama]Store`)<br>• Seluruh dokumen pendamping selaras: `ARCHITECTURE.md`, `src/stores/README.md`, `src/context/README.md`. |
 | **1.2.5** | 6 Nov 2026 | Developer & AI Assistant | **Eliminasi Berkas Fisik `llms-solid.txt` & Transisi On-Demand Fetching (§2.7 & §6)**:<br>• Menghapus berkas fisik monolitik `llms-solid.txt` (1.7 MB) dari repositori untuk mencegah pemborosan context window (token bloat) dan git bloat<br>• Menstandarisasi penarikan dokumentasi per-komponen secara on-demand langsung via URL endpoint Ark UI (`https://ark-ui.com/llms.txt/components/{component}?framework=solid`) serta quick index lokal (`components-index.md`). |
 | **1.2.4** | 6 Nov 2026 | Developer & AI Assistant | **Protokol Verifikasi Utilitas Bertujuan Sama (§6)**:<br>• Memperluas aturan SSOT (§6): tidak hanya mengecek file sumber aslinya, melainkan wajib memeriksa secara aktif apakah sudah ada fungsi atau utilitas yang memiliki tujuan/kegunaan yang sama (*same intent/purpose*) sebelum membuat fungsi baru<br>• Menegaskan prinsip *reuse* atau *extend* secara *backward-compatible* dan larangan duplikasi logika lokal<br>• Menyelaraskan referensi path ke direktori modular [`src/lib/utils/`](./src/lib/utils/) dan [`src/types/api.ts`](./src/types/api.ts). |
 | **1.2.3** | 5 Nov 2026 | Developer & AI Assistant | **Pembersihan Remnan Domain & Generalisasi Boilerplate (§1, §4, §5.1, §6)**:<br>• Menyelaraskan referensi Fase 2 ke PRD §3.2 (menghapus remnan fitur logistik/tambang seperti weighbridge, GPS, check-in/out dan menggantinya dengan fitur PRD resmi)<br>• Menghapus tipe data domain lama (`DTStatus`) dan filter `vendor_id` pada template `PLAN.md` dan tabel SSOT (§6) menjadi `CommonStatusType` dan `category_id`<br>• Menggeneralisasi contoh field dan relasi response detail pada template `PLAN.md`. |
@@ -626,4 +627,4 @@ Dokumen `AGENTS.md` berstatus **Approved Baseline — Living Document**. Dokumen
 ---
 
 _Dokumen ini berstatus **Active Baseline**. Segala perubahan tata kelola kontributor dan aturan koding lanjutan wajib mengikuti tata kelola pada §7 dan dicatat pada tabel riwayat revisi di atas._
-_Versi: 1.2.5 (Boilerplate Baseline + On-Demand Ark UI Docs Fetching) — 6 November 2026_
+_Versi: 1.3.0 (Penghapusan solid-zustand → `createStore` SolidJS Native) — 19 Desember 2026_

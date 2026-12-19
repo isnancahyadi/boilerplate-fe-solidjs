@@ -366,7 +366,7 @@ Boilerplate ini dirancang **Light-First**:
 
 ### 5.2 Strategi Toggle
 
-Toggle tema dikelola via **state management** (store SolidJS atau Zustand-like signal) yang menulis atribut `data-theme` ke elemen `<html>`:
+Toggle tema dikelola via **state management** (store SolidJS `createStore`) yang menulis atribut `data-theme` ke elemen `<html>`:
 
 ```tsx
 // src/stores/theme.store.ts

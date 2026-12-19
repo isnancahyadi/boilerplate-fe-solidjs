@@ -171,7 +171,7 @@ src/
 ├── locales/                    # en/ & id/ translation dictionaries
 ├── middleware.ts               # SolidStart SSR Auth Guard
 ├── routes/                     # File-based routing SolidStart
-├── stores/                     # Zustand global session stores
+├── stores/                     # Global session stores (createStore SolidJS)
 └── types/                      # Shared TypeScript interfaces (api.ts, common.ts)
 ```
 

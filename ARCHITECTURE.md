@@ -62,7 +62,7 @@ Detail endpoint backend: lihat [`API.md`](./API.md).
 | Forms              | Formisch (`@formisch/solid`)                                  | `createForm()` + `<Form>` + `<Field>`                                                      |
 | Validasi           | Valibot (`v`)                                                 | **Bukan Zod**                                                                              |
 | HTTP Client        | axios + axios-auth-refresh                                    | Class `Http` di `src/config/http.ts`                                                       |
-| State Global       | solid-zustand + Solid Context                                 | Lihat [§5](#5-state-management)                                                            |
+| State Global       | Solid Store (`createStore`) + Solid Context                   | Lihat [§5](#5-state-management)                                                            |
 | Date               | dayjs                                                         |                                                                                            |
 | Icons              | lucide-solid                                                  | **Satu-satunya** icon library                                                              |
 | i18n               | @solid-primitives/i18n                                        | EN/ID via `TranslationContext` (`translation-context.tsx`)                                 |
@@ -127,7 +127,7 @@ src/
 ├── locales/                           ← Kamus kamus lokalisasi multi-bahasa (i18n) terstruktur dalam berbagai kategori (en & id)
 ├── middleware.ts                      ← SSR interceptor SolidStart untuk proteksi sesi, auth guard, dan pengalihan rute
 ├── routes/                            ← File-based routing SolidStart (halaman dashboard terproteksi, alur auth publik, API routes)
-├── stores/                            ← Client state management sesi global berbasis Zustand (autentikasi, navigasi menu, hak akses)
+├── stores/                            ← Client state management sesi global berbasis createStore SolidJS (autentikasi, navigasi menu, hak akses)
 └── types/                             ← Definisi tipe TypeScript global (amplop API ArrayData, PaginationMeta, FilterParams, Base[Entity]Type)
 ```
 
@@ -171,7 +171,7 @@ src/
    - `src/locales/`: Kamus lokalisasi multi-bahasa (i18n) terstruktur dalam dua bahasa (Bahasa Inggris `en/` dan Bahasa Indonesia `id/`) yang dikelompokkan modular per kategori kosakata (kata umum, kalimat pesan, label tombol, placeholder input).
    - `src/middleware.ts`: Interceptor SSR SolidStart yang bertindak sebagai auth guard di level server untuk memeriksa token cookie sebelum merender rute terproteksi.
    - `src/routes/`: Sistem perutean berbasis berkas (_file-based routing_) bawaan SolidStart. Memetakan struktur file ke URL aplikasi (`/app/*` untuk area terproteksi dashboard, `/auth/*` untuk alur login/otentikasi publik, dan endpoint API server).
-   - `src/stores/`: Client state management sesi global berbasis Zustand (`solid-zustand`), menyimpan state per-sesi pengguna seperti profil login, daftar navigasi menu aktif, dan izin akses pengguna.
+   - `src/stores/`: Client state management sesi global berbasis `createStore` bawaan SolidJS (pengganti `solid-zustand`), menyimpan state per-sesi pengguna seperti profil login, daftar navigasi menu aktif, dan izin akses pengguna.
    - `src/types/`: Definisi tipe data TypeScript global dan universal (`common.ts` untuk pagination metadata, parameter query filter, status umum `CommonStatusType`; `api.ts` untuk standar amplop respons `ArrayData<T>`, `CountType`, dan `MutationProps`).
 
 **Fitur/modul utama (arsitektur modular):** `auth` (autentikasi & sesi pengguna), `dashboard` (ringkasan & visualisasi metrik), `user-management` (sub-feature: `user`, `role`, `permission`), `settings` (pengaturan & preferensi sistem), serta modul domain bisnis utama lainnya sesuai kebutuhan PRD.
@@ -447,7 +447,7 @@ export const useCreateProduct = (props: MutationProps) =>
 | Jenis state                         | Tool                           | Lokasi         | Contoh                               |
 | ----------------------------------- | ------------------------------ | -------------- | ------------------------------------ |
 | Server state                        | TanStack Solid Query           | `service/`     | list produk, detail entitas          |
-| Global per-sesi                     | Zustand (`solid-zustand`)      | `src/stores/`  | profile, permission, menu, dark mode |
+| Global per-sesi                     | Solid Store (`createStore`)    | `src/stores/`  | profile, permission, menu, dark mode |
 | Event/transaksional lintas komponen | Solid Context                  | `src/context/` | translation, breadcrumb              |
 | Lokal                               | `createSignal` / `createStore` | di komponen    | state form, modal buka/tutup         |
 
@@ -667,15 +667,13 @@ Sistem otorisasi dirancang fleksibel untuk mengakomodasi kebutuhan bisnis aplika
   Gunakan fungsi utilitas otorisasi dari `~/lib/utils/permission`:
   ```typescript
   import { hasPermission, parsePermission } from "~/lib/utils/permission";
-  import { useAuthStore } from "~/stores/auth.store";
-
-  const auth = useAuthStore();
+  import { authStore } from "~/stores/auth.store";
 
   // Memeriksa hak aksi spesifik
-  const canCreateProduct = hasPermission(auth.permissions, "product", "create");
+  const canCreateProduct = hasPermission(authStore.permissions, "product", "create");
 
   // Mendapatkan seluruh daftar aksi yang diizinkan untuk modul tertentu
-  const productActions = parsePermission("product", auth.permissions);
+  const productActions = parsePermission("product", authStore.permissions);
   ```
 - **Prinsip Tampilan UI**: Elemen kontrol aksi (seperti tombol Create, Edit, Delete, atau menu navigasi) **wajib disembunyikan** (bukan sekadar di-_disable_) jika pengguna tidak memiliki izin akses yang valid, guna menjaga keamanan antarmuka dan kepuasan pengalaman pengguna.
 
@@ -764,8 +762,8 @@ Sebelum menulis atau mengimplementasikan kode pengujian (Unit, Integration, atau
 | 1   | SolidJS + SolidStart (SSR)                                    | Reaktivitas fine-grained, performa; SSR dibutuhkan untuk auth guard di middleware                       | Pola React (`useState`/`useEffect`) dilarang                                                     |
 | 2   | Struktur feature-based                                        | Satu fitur = satu folder; mudah menambah/menonaktifkan modul                                            | Tidak ada logic API di luar folder fitur                                                         |
 | 3   | Pola API 3 lapis                                              | Pemisahan URL / HTTP / cache; queryKey konsisten untuk invalidasi                                       | Boilerplate lebih banyak per fitur — sengaja                                                     |
-| 4   | TanStack Query untuk server state                             | Cache, dedupe, invalidation bawaan                                                                      | Server data tidak disalin ke Zustand                                                             |
-| 5   | Zustand untuk state sesi, Context untuk event                 | Zustand sederhana & persist; Context cocok untuk i18n/breadcrumb                                        | Dua mekanisme — tentukan sesuai tabel §5                                                         |
+| 4   | TanStack Query untuk server state                             | Cache, dedupe, invalidation bawaan                                                                      | Server data tidak disalin ke store global (`src/stores/`)                                        |
+| 5   | Solid Store (`createStore`) untuk state sesi, Context untuk event | Store reaktif bawaan Solid, tanpa dependensi eksternal; Context cocok untuk i18n/breadcrumb         | Dua mekanisme — tentukan sesuai tabel §5                                                         |
 | 6   | Formisch + Valibot (bukan modular-forms + Zod)                | Schema-first & type-safe, bundle lebih kecil                                                            | Jangan impor `zod` / `@modular-forms/solid`                                                      |
 | 7   | Ark UI (@ark-ui/solid) + Tailwind v4 + CVA                    | Headless, accessible (WAI-ARIA compliant), performa tinggi SolidJS                                      | Komponen UI primitif dibangun di src/components/ui/ berbasis Ark UI + CVA                        |
 | 8   | Tailwind v4 + token semantik OKLCH                            | Satu sumber token di CSS; tema dark/light konsisten                                                     | Tidak ada hex literal / pola Tailwind v3                                                         |

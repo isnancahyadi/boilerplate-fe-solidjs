@@ -1,19 +1,19 @@
 # Directory: `src/stores/`
 
-Direktori ini bertanggung jawab mengelola **state sesi klien global (Global Client-Side Session State)** menggunakan pustaka **Zustand (`solid-zustand`)**. Direktori ini ditujukan untuk menyimpan informasi sesi pengguna, otorisasi hak akses, preferensi global, atau konfigurasi navigasi yang perlu diakses secara langsung oleh berbagai bagian aplikasi tanpa melalui pembungkus JSX (_Context Provider_).
+Direktori ini bertanggung jawab mengelola **state sesi klien global (Global Client-Side Session State)** menggunakan **`createStore` bawaan SolidJS** (pengganti `solid-zustand` yang telah dihapus). Direktori ini ditujukan untuk menyimpan informasi sesi pengguna, otorisasi hak akses, preferensi global, atau konfigurasi navigasi yang perlu diakses secara langsung oleh berbagai bagian aplikasi tanpa melalui pembungkus JSX (_Context Provider_).
 
 Direktori ini tidak terbatas hanya pada `auth.store.ts`, melainkan dapat ditambahkan store baru sesuai kebutuhan state sesi aplikasi (misal: `menu.store.ts`, `permission.store.ts`, `notification-badge.store.ts`).
 
 ---
 
-## Karakteristik Store Zustand vs Solusi State Lainnya
+## Karakteristik Store Solid vs Solusi State Lainnya
 
 Sesuai matriks pengelolaan state pada [`ARCHITECTURE.md` §5](../../ARCHITECTURE.md#5-state-management):
 
 | Kategori State              | Solusi Arsitektural              | Lokasi                               | Kapan Digunakan                                                                                       |
 | :-------------------------- | :------------------------------- | :----------------------------------- | :---------------------------------------------------------------------------------------------------- |
 | **Server State**            | TanStack Solid Query v5          | `features/[fitur]/lib/data/service/` | Data dari API backend yang membutuhkan caching, invalidasi, dan status loading server.                |
-| **Sesi Global**             | Zustand (`solid-zustand`)        | `src/stores/` (Direktori Ini)        | Data sesi pengguna aktif (auth token, profil user, daftar menu, hak akses) yang diakses lintas fitur. |
+| **Sesi Global**             | Solid Store (`createStore`)      | `src/stores/` (Direktori Ini)        | Data sesi pengguna aktif (auth token, profil user, daftar menu, hak akses) yang diakses lintas fitur. |
 | **Cross-Component Context** | SolidJS Context API              | `src/context/`                       | State UI transaksional/presentasional yang terikat hierarki komponen (bahasa i18n, breadcrumbs).      |
 | **Local State**             | SolidJS Signals (`createSignal`) | Di dalam komponen                    | State internal komponen (toggle modal, expand row, input sementara).                                  |
 
@@ -29,23 +29,33 @@ Sesuai matriks pengelolaan state pada [`ARCHITECTURE.md` §5](../../ARCHITECTURE
      user: BaseUserType | null;
      token: string | null;
      isAuthenticated: boolean;
-     setUser: (user: BaseUserType | null) => void;
-     setToken: (token: string | null) => void;
-     logout: () => void;
    }
    ```
-3. **Ekspor Hook Store**:
-   Ekspor hook bawaan Zustand dengan prefix `use[Nama]Store`:
+3. **Ekspor Store & Aksi**:
+   Ekspor store reaktif dari `createStore` beserta fungsi aksinya (state diakses sebagai properti reaktif, misal `authStore.user`):
 
    ```typescript
-   export const useAuthStore = create<AuthState>((set) => ({
+   import { createStore } from "solid-js/store";
+
+   const [authState, setAuthState] = createStore<AuthState>({
      user: null,
      token: null,
      isAuthenticated: false,
-     setUser: (user) => set({ user, isAuthenticated: !!user }),
-     setToken: (token) => set({ token }),
-     logout: () => set({ user: null, token: null, isAuthenticated: false }),
-   }));
+   });
+
+   export function setUser(user: BaseUserType | null): void {
+     setAuthState({ user, isAuthenticated: !!user });
+   }
+
+   export function setToken(token: string | null): void {
+     setAuthState({ token });
+   }
+
+   export function logout(): void {
+     setAuthState({ user: null, token: null, isAuthenticated: false });
+   }
+
+   export { authState as authStore };
    ```
 
 ---

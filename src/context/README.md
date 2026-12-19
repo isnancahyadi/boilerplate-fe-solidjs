@@ -15,14 +15,14 @@ Gunakan Solid Context di direktori ini jika memenuhi kriteria berikut:
 
 ---
 
-## Kapan Menggunakan Context vs Zustand vs TanStack Query?
+## Kapan Menggunakan Context vs Store Global vs TanStack Query?
 
 Sesuai panduan arsitektur pada [`ARCHITECTURE.md` §5](../../ARCHITECTURE.md#5-state-management):
 
 | Kategori Data               | Solusi State                     | Lokasi                               | Contoh Penggunaan                                      |
 | :-------------------------- | :------------------------------- | :----------------------------------- | :----------------------------------------------------- |
 | **Server State**            | TanStack Solid Query v5          | `features/[fitur]/lib/data/service/` | List entitas, query detail, caching HTTP, mutasi API   |
-| **Sesi Klien Global**       | Zustand (`solid-zustand`)        | `src/stores/`                        | Profil pengguna login, token auth, matriks izin akses  |
+| **Sesi Klien Global**       | Solid Store (`createStore`)      | `src/stores/`                        | Profil pengguna login, token auth, matriks izin akses  |
 | **Cross-Component Context** | SolidJS Context API              | `src/context/`                       | Bahasa aktif (i18n), breadcrumb navigasi, drawer state |
 | **Local Component State**   | SolidJS Signals (`createSignal`) | Di dalam komponen itu sendiri        | Toggle popover, expand baris tabel, input lokal        |
 
