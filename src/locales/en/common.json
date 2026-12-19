@@ -44,6 +44,13 @@
     "demoHorizontal": "Live demo (horizontal)",
     "avatarTitle": "Avatar",
     "avatarDescription": "Circular profile image built on Ark UI with automatic fallback initials when the image is missing or fails to load.",
+    "checkboxTitle": "Checkbox",
+    "checkboxDescription": "Checkbox built on Ark UI with checked, unchecked, and indeterminate states plus automatic accessibility.",
+    "checkboxLabel": "Accept terms and conditions",
+    "checkboxLabelDefault": "Checked by default",
+    "checkboxLabelIndeterminate": "Partially selected",
+    "checkboxLabelDisabled": "Not available",
+    "checkboxGroupTitle": "Checkbox Group",
     "devOnlyNotice": "This page is only available in local development (pnpm dev) and is not deployed to servers."
   }
 }

@@ -44,6 +44,13 @@
     "demoHorizontal": "Demo langsung (horizontal)",
     "avatarTitle": "Avatar",
     "avatarDescription": "Gambar profil bulat berbasis Ark UI dengan fallback inisial otomatis saat gambar kosong atau gagal dimuat.",
+    "checkboxTitle": "Checkbox",
+    "checkboxDescription": "Checkbox berbasis Ark UI dengan state checked, unchecked, dan indeterminate plus aksesibilitas otomatis.",
+    "checkboxLabel": "Terima syarat & ketentuan",
+    "checkboxLabelDefault": "Ter-check secara default",
+    "checkboxLabelIndeterminate": "Sebagian terpilih",
+    "checkboxLabelDisabled": "Tidak tersedia",
+    "checkboxGroupTitle": "Checkbox Group",
     "devOnlyNotice": "Halaman ini hanya tersedia di pengembangan lokal (pnpm dev) dan tidak di-deploy ke server."
   }
 }

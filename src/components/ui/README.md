@@ -14,6 +14,7 @@ Setiap komponen tinggal di folder sendiri: kode sumber (`index.tsx`) dan dokumen
 | :-------- | :-------------------------- | :--------------------------------------------- |
 | Accordion | `~/components/ui/accordion` | [`accordion/README.md`](./accordion/README.md) |
 | Avatar    | `~/components/ui/avatar`    | [`avatar/README.md`](./avatar/README.md)       |
+| Checkbox  | `~/components/ui/checkbox`  | [`checkbox/README.md`](./checkbox/README.md)   |
 
 Contoh live & interaktif: halaman `/docs/ui` (hanya tersedia saat `pnpm dev`, tidak ikut ter-deploy ke server).
 
