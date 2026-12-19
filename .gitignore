@@ -11,9 +11,9 @@ app.config.timestamp_*.js
 .env.*
 !.env.example
 
-# Local prompts
+# Local prompts & planning docs
 PROMPT.md
-PLAN.md
+plan/
 
 # Logs and generated test output
 *.log
