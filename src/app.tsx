@@ -1,4 +1,4 @@
-import { MetaProvider, Title } from "@solidjs/meta";
+import { MetaProvider } from "@solidjs/meta";
 import { Route, Router } from "@solidjs/router";
 import { FileRoutes } from "@solidjs/start/router";
 import { QueryClient, QueryClientProvider } from "@tanstack/solid-query";
@@ -30,7 +30,6 @@ export default function App() {
           <QueryClientProvider client={queryClient}>
             <TranslationProvider>
               <BreadcrumbPageProvider>
-                <Title>SolidStart Frontend Boilerplate</Title>
                 <Suspense>{props.children}</Suspense>
               </BreadcrumbPageProvider>
             </TranslationProvider>

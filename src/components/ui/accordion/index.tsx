@@ -1,5 +1,5 @@
 import { Accordion as AccordionArk, useAccordionItemContext } from "@ark-ui/solid/accordion";
-import { ChevronDownIcon } from "lucide-solid";
+import ChevronDownIcon from "lucide-solid/icons/chevron-down";
 import { Index, type JSX, mergeProps, splitProps } from "solid-js";
 
 import { cn } from "~/lib/utils";

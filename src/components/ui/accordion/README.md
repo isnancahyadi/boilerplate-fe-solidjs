@@ -9,14 +9,14 @@ Primitif accordion vertical/horizontal berbasis **Ark UI** (`@ark-ui/solid/accor
 
 ## Props Lokal Wrapper
 
-| Prop               | Tipe                                              | Default    | Deskripsi                                                                            |
-| :----------------- | :------------------------------------------------ | :--------- | :----------------------------------------------------------------------------------- |
-| `items`            | `Array<AccordionItemType>`                        | — (wajib)  | Daftar item accordion.                                                               |
-| `items[].value`    | `string`                                          | —          | Identitas unik item (dipakai untuk state open/close).                                |
-| `items[].title`    | `string \| JSX.Element`                           | —          | Judul pada trigger.                                                                  |
-| `items[].content`  | `string \| JSX.Element \| (state) => JSX.Element` | —          | Isi konten. Bentuk fungsi menerima `AccordionItemState` (context item Ark).          |
-| `items[].disabled` | `boolean`                                         | `false`    | Menonaktifkan item.                                                                  |
-| `classes`          | `AccordionClass`                                  | `{}`       | Override class per part: `root`, `item`, `trigger`, `indicator`, `content`, `body`. |
+| Prop               | Tipe                                              | Default   | Deskripsi                                                                           |
+| :----------------- | :------------------------------------------------ | :-------- | :---------------------------------------------------------------------------------- |
+| `items`            | `Array<AccordionItemType>`                        | — (wajib) | Daftar item accordion.                                                              |
+| `items[].value`    | `string`                                          | —         | Identitas unik item (dipakai untuk state open/close).                               |
+| `items[].title`    | `string \| JSX.Element`                           | —         | Judul pada trigger.                                                                 |
+| `items[].content`  | `string \| JSX.Element \| (state) => JSX.Element` | —         | Isi konten. Bentuk fungsi menerima `AccordionItemState` (context item Ark).         |
+| `items[].disabled` | `boolean`                                         | `false`   | Menonaktifkan item.                                                                 |
+| `classes`          | `AccordionClass`                                  | `{}`      | Override class per part: `root`, `item`, `trigger`, `indicator`, `content`, `body`. |
 
 > **Default perilaku**: `lazyMount: true` dan `multiple: true` (bisa buka beberapa item sekaligus). Kirim `multiple={false}` untuk mode satu item terbuka.
 
@@ -26,19 +26,19 @@ Primitif accordion vertical/horizontal berbasis **Ark UI** (`@ark-ui/solid/accor
 
 Semua props di bawah ini adalah bagian dari `AccordionArk.RootBaseProps` dan diteruskan langsung ke `Accordion.Root` (dikutip dari dokumentasi Ark UI):
 
-| Prop            | Tipe                                     | Default     | Deskripsi                                                                                                                        |
-| :-------------- | :--------------------------------------- | :---------- | :------------------------------------------------------------------------------------------------------------------------------- |
-| `collapsible`   | `boolean`                                | `false`     | Apakah item accordion bisa ditutup kembali setelah terbuka.                                                                       |
-| `defaultValue`  | `Array<string>`                          | `undefined` | Nilai awal item yang terbuka. Gunakan saat tidak perlu kontrol terhadap nilai (uncontrolled).                                     |
-| `disabled`      | `boolean`                                | `undefined` | Menonaktifkan seluruh item accordion.                                                                                            |
-| `ids`           | `ElementIds`                             | `undefined` | Id elemen dalam accordion. Berguna untuk komposisi.                                                                              |
-| `lazyMount`     | `boolean`                                | `false`     | Menunda render konten hingga item pertama kali dibuka (di-wrapper di-set `true` secara default).                                  |
-| `multiple`      | `boolean`                                | `false`     | Apakah beberapa item bisa terbuka bersamaan (di-wrapper di-set `true` secara default).                                            |
-| `onFocusChange` | `(details: FocusChangeDetails) => void`  | `undefined` | Callback saat item yang difokuskan berubah.                                                                                      |
-| `onValueChange` | `(details: ValueChangeDetails) => void`  | `undefined` | Callback saat state buka/tutup item berubah.                                                                                     |
-| `orientation`   | `'horizontal' \| 'vertical'`             | `'vertical'`| Orientasi accordion (horizontal: trigger di sisi kiri, konten melebar ke kanan).                                                  |
-| `unmountOnExit` | `boolean`                                | `false`     | Unmount konten saat item ditutup (cocok dipadukan dengan `lazyMount` untuk hemat resource).                                       |
-| `value`         | `Array<string>`                          | `undefined` | Nilai terkontrol dari item yang terbuka (controlled).                                                                            |
+| Prop            | Tipe                                    | Default      | Deskripsi                                                                                        |
+| :-------------- | :-------------------------------------- | :----------- | :----------------------------------------------------------------------------------------------- |
+| `collapsible`   | `boolean`                               | `false`      | Apakah item accordion bisa ditutup kembali setelah terbuka.                                      |
+| `defaultValue`  | `Array<string>`                         | `undefined`  | Nilai awal item yang terbuka. Gunakan saat tidak perlu kontrol terhadap nilai (uncontrolled).    |
+| `disabled`      | `boolean`                               | `undefined`  | Menonaktifkan seluruh item accordion.                                                            |
+| `ids`           | `ElementIds`                            | `undefined`  | Id elemen dalam accordion. Berguna untuk komposisi.                                              |
+| `lazyMount`     | `boolean`                               | `false`      | Menunda render konten hingga item pertama kali dibuka (di-wrapper di-set `true` secara default). |
+| `multiple`      | `boolean`                               | `false`      | Apakah beberapa item bisa terbuka bersamaan (di-wrapper di-set `true` secara default).           |
+| `onFocusChange` | `(details: FocusChangeDetails) => void` | `undefined`  | Callback saat item yang difokuskan berubah.                                                      |
+| `onValueChange` | `(details: ValueChangeDetails) => void` | `undefined`  | Callback saat state buka/tutup item berubah.                                                     |
+| `orientation`   | `'horizontal' \| 'vertical'`            | `'vertical'` | Orientasi accordion (horizontal: trigger di sisi kiri, konten melebar ke kanan).                 |
+| `unmountOnExit` | `boolean`                               | `false`      | Unmount konten saat item ditutup (cocok dipadukan dengan `lazyMount` untuk hemat resource).      |
+| `value`         | `Array<string>`                         | `undefined`  | Nilai terkontrol dari item yang terbuka (controlled).                                            |
 
 **Data attributes pada root**: `data-scope="accordion"`, `data-part="root"`, `data-orientation`.
 
@@ -76,7 +76,7 @@ import { Accordion } from "~/components/ui/accordion";
       content: (state) => <span>isOpen: {String(state().isOpen)}</span>,
     },
   ]}
-/>
+/>;
 ```
 
 ### Single-open + collapsible (uncontrolled)
@@ -128,11 +128,11 @@ const [value, setValue] = createSignal<Array<string>>([]);
 
 Komponen mengikuti [WAI-ARIA Accordion pattern](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/).
 
-| Tombol       | Perilaku                                                        |
-| :----------- | :-------------------------------------------------------------- |
-| `Space`/`Enter` | Membuka item yang sedang fokus dan tertutup.                   |
-| `Tab` / `Shift + Tab` | Pindah ke elemen fokusabel berikutnya/sebelumnya.       |
-| `ArrowDown`  | Fokus ke trigger berikutnya.                                    |
-| `ArrowUp`    | Fokus ke trigger sebelumnya.                                    |
-| `Home`       | Fokus ke trigger pertama.                                       |
-| `End`        | Fokus ke trigger terakhir.                                      |
+| Tombol                | Perilaku                                          |
+| :-------------------- | :------------------------------------------------ |
+| `Space`/`Enter`       | Membuka item yang sedang fokus dan tertutup.      |
+| `Tab` / `Shift + Tab` | Pindah ke elemen fokusabel berikutnya/sebelumnya. |
+| `ArrowDown`           | Fokus ke trigger berikutnya.                      |
+| `ArrowUp`             | Fokus ke trigger sebelumnya.                      |
+| `Home`                | Fokus ke trigger pertama.                         |
+| `End`                 | Fokus ke trigger terakhir.                        |
