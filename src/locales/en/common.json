@@ -33,5 +33,14 @@
     "actions": "Actions",
     "date": "Date",
     "noData": "No data available"
+  },
+  "uiDocs": {
+    "title": "UI Primitives Docs",
+    "description": "Interactive usage examples of primitive components under src/components/ui/.",
+    "demo": "Live demo",
+    "usage": "Usage",
+    "accordionTitle": "Accordion",
+    "accordionDescription": "Vertical/horizontal accordion built on Ark UI with automatic accessibility and open/close animation.",
+    "devOnlyNotice": "This page is only available in local development (pnpm dev) and is not deployed to servers."
   }
 }

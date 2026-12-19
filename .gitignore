@@ -13,6 +13,7 @@ app.config.timestamp_*.js
 
 # Local prompts
 PROMPT.md
+PLAN.md
 
 # Logs and generated test output
 *.log
@@ -50,6 +51,3 @@ gitignore
 # System Files
 .DS_Store
 Thumbs.db
-
-# Others
-PROMPT.md

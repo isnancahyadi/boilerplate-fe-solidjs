@@ -1,8 +1,8 @@
 import { MetaProvider, Title } from "@solidjs/meta";
-import { Router } from "@solidjs/router";
+import { Route, Router } from "@solidjs/router";
 import { FileRoutes } from "@solidjs/start/router";
 import { QueryClient, QueryClientProvider } from "@tanstack/solid-query";
-import { Suspense } from "solid-js";
+import { lazy, Suspense } from "solid-js";
 import { isServer } from "solid-js/web";
 
 import "~/assets/styles/index.css";
@@ -20,6 +20,9 @@ export default function App() {
     },
   });
 
+  // Hoist di luar JSX agar Rollup bisa membuang import docs saat DEV=false (DCE statis)
+  const DocsRoute = import.meta.env.DEV ? lazy(() => import("~/features/ui-docs")) : undefined;
+
   return (
     <Router
       root={(props) => (
@@ -36,6 +39,7 @@ export default function App() {
       )}
     >
       <FileRoutes />
+      {import.meta.env.DEV && DocsRoute && <Route path="/docs/ui" component={DocsRoute} />}
     </Router>
   );
 }

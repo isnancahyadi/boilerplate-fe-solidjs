@@ -6,6 +6,18 @@ Komponen di folder ini berstatus **Pure Copy-Paste Primitives Ownership** (kode 
 
 ---
 
+## Komponen Tersedia (1 Folder per Komponen)
+
+Setiap komponen tinggal di folder sendiri: kode sumber (`index.tsx`) dan dokumentasi penggunaan (`README.md`) berdampingan. Import tetap via path folder: `~/components/ui/accordion`.
+
+| Komponen  | Path Import                 | Docs                                           |
+| :-------- | :-------------------------- | :--------------------------------------------- |
+| Accordion | `~/components/ui/accordion` | [`accordion/README.md`](./accordion/README.md) |
+
+Contoh live & interaktif: halaman `/docs/ui` (hanya tersedia saat `pnpm dev`, tidak ikut ter-deploy ke server).
+
+---
+
 ## Tiga Pilar Fondasi Primitif UI
 
 1. **Ark UI (`@ark-ui/solid`)**:

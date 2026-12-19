@@ -1,0 +1,59 @@
+/**
+ * Accordion Animation — Tailwind CSS v4 Theme
+ *
+ * Keyframes collapse/expand memanfaatkan CSS variable `--height` yang
+ * disuntikkan Ark UI ke `Accordion.ItemContent` saat item terbuka.
+ * Mendaftar di `@theme` membuat utilitas `animate-accordion-down/up`
+ * tersedia otomatis di seluruh aplikasi.
+ */
+
+@theme {
+  --animate-accordion-down: accordion-down 250ms ease-out;
+  --animate-accordion-up: accordion-up 200ms ease-out;
+  --animate-accordion-width-down: accordion-width-down 200ms ease-out;
+  --animate-accordion-width-up: accordion-width-up 200ms ease-out;
+
+  @keyframes accordion-down {
+    from {
+      opacity: 0;
+      height: 0;
+    }
+    to {
+      opacity: 1;
+      height: var(--height);
+    }
+  }
+
+  @keyframes accordion-up {
+    from {
+      opacity: 1;
+      height: var(--height);
+    }
+    to {
+      opacity: 0;
+      height: 0;
+    }
+  }
+
+  @keyframes accordion-width-down {
+    from {
+      opacity: 0;
+      width: 0;
+    }
+    to {
+      opacity: 1;
+      width: var(--width);
+    }
+  }
+
+  @keyframes accordion-width-up {
+    from {
+      opacity: 1;
+      width: var(--width);
+    }
+    to {
+      opacity: 0;
+      width: 0;
+    }
+  }
+}

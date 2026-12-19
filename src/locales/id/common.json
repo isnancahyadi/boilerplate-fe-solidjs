@@ -33,5 +33,14 @@
     "actions": "Aksi",
     "date": "Tanggal",
     "noData": "Tidak ada data tersedia"
+  },
+  "uiDocs": {
+    "title": "Dokumentasi Primitif UI",
+    "description": "Contoh penggunaan interaktif komponen primitif di src/components/ui/.",
+    "demo": "Demo langsung",
+    "usage": "Cara pakai",
+    "accordionTitle": "Accordion",
+    "accordionDescription": "Accordion vertical/horizontal berbasis Ark UI dengan aksesibilitas dan animasi buka/tutup otomatis.",
+    "devOnlyNotice": "Halaman ini hanya tersedia di pengembangan lokal (pnpm dev) dan tidak di-deploy ke server."
   }
 }
