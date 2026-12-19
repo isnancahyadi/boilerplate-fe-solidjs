@@ -42,6 +42,8 @@
     "accordionTitle": "Accordion",
     "accordionDescription": "Accordion vertical/horizontal berbasis Ark UI dengan aksesibilitas dan animasi buka/tutup otomatis.",
     "demoHorizontal": "Demo langsung (horizontal)",
+    "avatarTitle": "Avatar",
+    "avatarDescription": "Gambar profil bulat berbasis Ark UI dengan fallback inisial otomatis saat gambar kosong atau gagal dimuat.",
     "devOnlyNotice": "Halaman ini hanya tersedia di pengembangan lokal (pnpm dev) dan tidak di-deploy ke server."
   }
 }

@@ -42,6 +42,8 @@
     "accordionTitle": "Accordion",
     "accordionDescription": "Vertical/horizontal accordion built on Ark UI with automatic accessibility and open/close animation.",
     "demoHorizontal": "Live demo (horizontal)",
+    "avatarTitle": "Avatar",
+    "avatarDescription": "Circular profile image built on Ark UI with automatic fallback initials when the image is missing or fails to load.",
     "devOnlyNotice": "This page is only available in local development (pnpm dev) and is not deployed to servers."
   }
 }
