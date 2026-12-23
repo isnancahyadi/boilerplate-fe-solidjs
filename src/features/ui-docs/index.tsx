@@ -5,6 +5,7 @@ import { useTranslation } from "~/context/translation-context";
 import { Accordion } from "~/components/ui/accordion";
 import { Avatar } from "~/components/ui/avatar";
 import { Checkbox, CheckboxGroup } from "~/components/ui/checkbox";
+import { Combobox } from "~/components/ui/combobox";
 
 const ACCORDION_SNIPPET = `import { Accordion } from "~/components/ui/accordion";
 
@@ -74,6 +75,60 @@ const CHECKBOX_GROUP_SNIPPET = `import { CheckboxGroup } from "~/components/ui/c
     { value: "solid", label: "Solid" },
     { value: "vue", label: "Vue", disabled: true },
   ]}
+/>`;
+
+const COMBOBOX_SNIPPET = `import { Combobox } from "~/components/ui/combobox";
+
+<Combobox
+  items={[
+    { label: "React", value: "react" },
+    { label: "Solid", value: "solid" },
+    { label: "Vue", value: "vue", disabled: true },
+  ]}
+  placeholder="Select a framework"
+  emptyText="No results found"
+/>`;
+
+const DEMO_COMBOBOX_ITEMS = [
+  { label: "React", value: "react" },
+  { label: "Solid", value: "solid" },
+  { label: "Vue", value: "vue", disabled: true },
+];
+
+const COMBOBOX_GROUP_SNIPPET = `import { Combobox } from "~/components/ui/combobox";
+
+<Combobox
+  items={[
+    { label: "React", value: "react", category: "Frontend" },
+    { label: "Jest", value: "jest", category: "Testing" },
+  ]}
+  groupBy={(item) => item.category}
+/>`;
+
+type DemoComboboxGroupItem = { label: string; value: string; category: string };
+
+const DEMO_COMBOBOX_GROUP_ITEMS: Array<DemoComboboxGroupItem> = [
+  { label: "React", value: "react", category: "Frontend" },
+  { label: "Solid", value: "solid", category: "Frontend" },
+  { label: "Jest", value: "jest", category: "Testing" },
+  { label: "Vitest", value: "vitest", category: "Testing" },
+];
+
+const COMBOBOX_MULTIPLE_SNIPPET = `import { Combobox } from "~/components/ui/combobox";
+import { createSignal } from "solid-js";
+
+const [skills, setSkills] = createSignal<Array<string>>([]);
+
+<Combobox
+  multiple
+  closeOnSelect={false}
+  items={[
+    { label: "React", value: "react" },
+    { label: "Solid", value: "solid" },
+    { label: "Vue", value: "vue" },
+  ]}
+  value={skills()}
+  onValueChange={(details) => setSkills(details.value)}
 />`;
 
 export default function UiDocsPage() {
@@ -154,6 +209,75 @@ export default function UiDocsPage() {
           <h3 class="text-sm font-medium text-foreground">{t("uiDocs.usage")}</h3>
           <pre class="overflow-x-auto rounded-md bg-muted p-3 text-xs leading-relaxed">
             <code>{CHECKBOX_GROUP_SNIPPET}</code>
+          </pre>
+        </div>
+      </section>
+
+      <section class="space-y-4 rounded-lg border border-border bg-card p-4">
+        <h2 class="text-lg font-semibold text-foreground">{t("uiDocs.comboboxTitle")}</h2>
+        <p class="text-sm text-muted-foreground">{t("uiDocs.comboboxDescription")}</p>
+
+        <div class="space-y-2">
+          <h3 class="text-sm font-medium text-foreground">{t("uiDocs.demo")}</h3>
+          <Combobox
+            items={DEMO_COMBOBOX_ITEMS}
+            label={t("uiDocs.comboboxLabel")}
+            placeholder={t("placeholder.select")}
+            emptyText={t("uiDocs.comboboxEmpty")}
+          />
+        </div>
+
+        <div class="space-y-2">
+          <h3 class="text-sm font-medium text-foreground">{t("uiDocs.usage")}</h3>
+          <pre class="overflow-x-auto rounded-md bg-muted p-3 text-xs leading-relaxed">
+            <code>{COMBOBOX_SNIPPET}</code>
+          </pre>
+        </div>
+      </section>
+
+      <section class="space-y-4 rounded-lg border border-border bg-card p-4">
+        <h2 class="text-lg font-semibold text-foreground">{t("uiDocs.comboboxGroupTitle")}</h2>
+        <p class="text-sm text-muted-foreground">{t("uiDocs.comboboxGroupDescription")}</p>
+
+        <div class="space-y-2">
+          <h3 class="text-sm font-medium text-foreground">{t("uiDocs.demo")}</h3>
+          <Combobox
+            items={DEMO_COMBOBOX_GROUP_ITEMS}
+            groupBy={(item) => item.category}
+            label={t("uiDocs.comboboxLabel")}
+            placeholder={t("placeholder.select")}
+            emptyText={t("uiDocs.comboboxEmpty")}
+          />
+        </div>
+
+        <div class="space-y-2">
+          <h3 class="text-sm font-medium text-foreground">{t("uiDocs.usage")}</h3>
+          <pre class="overflow-x-auto rounded-md bg-muted p-3 text-xs leading-relaxed">
+            <code>{COMBOBOX_GROUP_SNIPPET}</code>
+          </pre>
+        </div>
+      </section>
+
+      <section class="space-y-4 rounded-lg border border-border bg-card p-4">
+        <h2 class="text-lg font-semibold text-foreground">{t("uiDocs.comboboxMultipleTitle")}</h2>
+        <p class="text-sm text-muted-foreground">{t("uiDocs.comboboxMultipleDescription")}</p>
+
+        <div class="space-y-2">
+          <h3 class="text-sm font-medium text-foreground">{t("uiDocs.demo")}</h3>
+          <Combobox
+            multiple
+            closeOnSelect={false}
+            items={DEMO_COMBOBOX_ITEMS}
+            label={t("uiDocs.comboboxLabel")}
+            placeholder={t("placeholder.select")}
+            emptyText={t("uiDocs.comboboxEmpty")}
+          />
+        </div>
+
+        <div class="space-y-2">
+          <h3 class="text-sm font-medium text-foreground">{t("uiDocs.usage")}</h3>
+          <pre class="overflow-x-auto rounded-md bg-muted p-3 text-xs leading-relaxed">
+            <code>{COMBOBOX_MULTIPLE_SNIPPET}</code>
           </pre>
         </div>
       </section>

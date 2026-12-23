@@ -51,6 +51,14 @@
     "checkboxLabelIndeterminate": "Partially selected",
     "checkboxLabelDisabled": "Not available",
     "checkboxGroupTitle": "Checkbox Group",
+    "comboboxTitle": "Combobox",
+    "comboboxDescription": "Combobox built on Ark UI combining a select and an input with client-side search filtering.",
+    "comboboxLabel": "Framework",
+    "comboboxEmpty": "No results found",
+    "comboboxGroupTitle": "Combobox (Grouped)",
+    "comboboxGroupDescription": "Combobox with items grouped by category using the groupBy prop.",
+    "comboboxMultipleTitle": "Combobox (Multiple)",
+    "comboboxMultipleDescription": "Combobox with multiple selection; the popover stays open while picking several options.",
     "devOnlyNotice": "This page is only available in local development (pnpm dev) and is not deployed to servers."
   }
 }

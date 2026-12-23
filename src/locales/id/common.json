@@ -51,6 +51,14 @@
     "checkboxLabelIndeterminate": "Sebagian terpilih",
     "checkboxLabelDisabled": "Tidak tersedia",
     "checkboxGroupTitle": "Checkbox Group",
+    "comboboxTitle": "Combobox",
+    "comboboxDescription": "Combobox berbasis Ark UI yang menggabungkan select dan input dengan filter pencarian client-side.",
+    "comboboxLabel": "Framework",
+    "comboboxEmpty": "Tidak ada hasil",
+    "comboboxGroupTitle": "Combobox (Tergrup)",
+    "comboboxGroupDescription": "Combobox dengan item dikelompokkan per kategori memakai prop groupBy.",
+    "comboboxMultipleTitle": "Combobox (Multipel)",
+    "comboboxMultipleDescription": "Combobox dengan selection ganda; popover tetap terbuka saat memilih beberapa opsi.",
     "devOnlyNotice": "Halaman ini hanya tersedia di pengembangan lokal (pnpm dev) dan tidak di-deploy ke server."
   }
 }
