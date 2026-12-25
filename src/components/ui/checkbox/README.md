@@ -9,30 +9,23 @@ Primitif checkbox berbasis **Ark UI** (`@ark-ui/solid/checkbox`) + Tailwind v4. 
 
 ## Props Lokal Wrapper
 
-| Prop      | Tipe                                                                    | Default | Deskripsi                                                                            |
-| :-------- | :---------------------------------------------------------------------- | :------ | :----------------------------------------------------------------------------------- |
-| `label`   | `string \| JSX.Element \| (state: CheckboxContextState) => JSX.Element` | —       | Teks/konten label. Bentuk fungsi menerima state (`Checkbox.Context` Ark) — opsional. |
-| `classes` | `CheckboxClass`                                                         | `{}`    | Override class per part: `root`, `control`, `indicator`, `label`.                    |
+> `label` & `classes` adalah props custom wrapper; props lainnya (passthrough `CheckboxArk.RootBaseProps`) diteruskan langsung ke `Checkbox.Root`.
 
----
-
-## Props Ark UI Root (diteruskan ke `Checkbox.Root`)
-
-Semua props di bawah ini adalah bagian dari `CheckboxArk.RootBaseProps` dan diteruskan langsung ke `Checkbox.Root` (dikutip dari dokumentasi Ark UI):
-
-| Prop              | Tipe                                            | Default     | Deskripsi                                       |
-| :---------------- | :---------------------------------------------- | :---------- | :---------------------------------------------- |
-| `checked`         | `CheckedState` (`true\|false\|"indeterminate"`) | `undefined` | State checked terkontrol (controlled).          |
-| `defaultChecked`  | `CheckedState`                                  | `undefined` | State awal uncontrolled.                        |
-| `onCheckedChange` | `(details: CheckedChangeDetails) => void`       | `undefined` | Callback saat state checked berubah.            |
-| `disabled`        | `boolean`                                       | `undefined` | Menonaktifkan checkbox.                         |
-| `invalid`         | `boolean`                                       | `undefined` | Menandai checkbox invalid (border destructive). |
-| `readOnly`        | `boolean`                                       | `undefined` | Checkbox hanya-baca.                            |
-| `required`        | `boolean`                                       | `undefined` | Menandai checkbox wajib diisi.                  |
-| `name`            | `string`                                        | `undefined` | Nama field untuk form submission.               |
-| `value`           | `string`                                        | `"on"`      | Nilai yang dikirim saat checked.                |
-| `form`            | `string`                                        | `undefined` | Id form yang terkait.                           |
-| `ids`             | `ElementIds`                                    | `undefined` | Id elemen internal. Berguna untuk komposisi.    |
+| Prop              | Tipe                                                                    | Default     | Wajib | Deskripsi                                                                            |
+| :---------------- | :---------------------------------------------------------------------- | :---------- | :---- | :----------------------------------------------------------------------------------- |
+| `label`           | `string \| JSX.Element \| (state: CheckboxContextState) => JSX.Element` | —           | Tidak | Teks/konten label. Bentuk fungsi menerima state (`Checkbox.Context` Ark) — opsional. |
+| `classes`         | `CheckboxClass`                                                         | `{}`        | Tidak | Override class per part: `root`, `control`, `indicator`, `label`.                    |
+| `checked`         | `CheckedState` (`true\|false\|"indeterminate"`)                         | `undefined` | Tidak | State checked terkontrol (controlled).                                               |
+| `defaultChecked`  | `CheckedState`                                                          | `undefined` | Tidak | State awal uncontrolled.                                                             |
+| `onCheckedChange` | `(details: CheckedChangeDetails) => void`                               | `undefined` | Tidak | Callback saat state checked berubah.                                                 |
+| `disabled`        | `boolean`                                                               | `undefined` | Tidak | Menonaktifkan checkbox.                                                              |
+| `invalid`         | `boolean`                                                               | `undefined` | Tidak | Menandai checkbox invalid (border destructive).                                      |
+| `readOnly`        | `boolean`                                                               | `undefined` | Tidak | Checkbox hanya-baca.                                                                 |
+| `required`        | `boolean`                                                               | `undefined` | Tidak | Menandai checkbox wajib diisi.                                                       |
+| `name`            | `string`                                                                | `undefined` | Tidak | Nama field untuk form submission.                                                    |
+| `value`           | `string`                                                                | `"on"`      | Tidak | Nilai yang dikirim saat checked.                                                     |
+| `form`            | `string`                                                                | `undefined` | Tidak | Id form yang terkait.                                                                |
+| `ids`             | `ElementIds`                                                            | `undefined` | Tidak | Id elemen internal. Berguna untuk komposisi.                                         |
 
 **Data attributes**: `data-state` (`"checked" | "unchecked" | "indeterminate"`), `data-disabled`, `data-invalid`, `data-required`, `data-focus-visible`, `data-hover`, `data-readonly`, `data-active`.
 
@@ -103,11 +96,19 @@ Wrapper group berbasis part `CheckboxArk.Group` dengan pola `items` (seperti `Ac
 
 ### Props `CheckboxGroup`
 
-| Prop       | Tipe                           | Default | Deskripsi                                                                                                                                                |
-| :--------- | :----------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `items`    | `Array<CheckboxGroupItemType>` | — wajib | Daftar item: `{ value, label, disabled? }`. `label` dapat berupa fungsi state (`(state) => JSX.Element`) — dirender via `Checkbox.Context` item terkait. |
-| `classes`  | `CheckboxGroupClass`           | `{}`    | `root` (group) & `item` (`CheckboxClass` per item).                                                                                                      |
-| *(lainnya) | `CheckboxArk.GroupBaseProps`   | —       | Diteruskan ke `Checkbox.Group` (`name`, `defaultValue`, `invalid`, dsb.).                                                                                |
+| Prop                | Tipe                                       | Default     | Wajib | Deskripsi                                                                                                                                                |
+| :------------------ | :----------------------------------------- | :---------- | :---- | :------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `items`             | `Array<CheckboxGroupItemType>`             | —           | Ya    | Daftar item: `{ value, label, disabled? }`. `label` dapat berupa fungsi state (`(state) => JSX.Element`) — dirender via `Checkbox.Context` item terkait. |
+| `classes`           | `CheckboxGroupClass`                       | `{}`        | Tidak | `root` (group) & `item` (`CheckboxClass` per item).                                                                                                      |
+| `value`             | `Accessor<Array<string>>`                  | `undefined` | Tidak | Nilai terkontrol (controlled).                                                                                                                           |
+| `defaultValue`      | `Accessor<Array<string>> \| Array<string>` | `undefined` | Tidak | Nilai awal uncontrolled.                                                                                                                                 |
+| `name`              | `string`                                   | `undefined` | Tidak | Nama field untuk form submission.                                                                                                                        |
+| `onValueChange`     | `(value: Array<string>) => void`           | `undefined` | Tidak | Callback saat nilai terpilih berubah.                                                                                                                    |
+| `disabled`          | `boolean`                                  | `undefined` | Tidak | Menonaktifkan seluruh group (menurun ke semua item).                                                                                                     |
+| `readOnly`          | `boolean`                                  | `undefined` | Tidak | Group hanya-baca.                                                                                                                                        |
+| `invalid`           | `boolean`                                  | `undefined` | Tidak | Menandai seluruh group invalid (menurun ke semua item).                                                                                                  |
+| `maxSelectedValues` | `number`                                   | `undefined` | Tidak | Batas maksimum nilai yang boleh dipilih.                                                                                                                 |
+| `asChild`           | `(props: ParentProps<'div'>) => Element`   | `undefined` | Tidak | Render elemen anak sebagai elemen default, menggabungkan props dan perilaku.                                                                             |
 
 ### Contoh group
 

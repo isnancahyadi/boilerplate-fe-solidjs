@@ -33,32 +33,5 @@
     "actions": "Actions",
     "date": "Date",
     "noData": "No data available"
-  },
-  "uiDocs": {
-    "title": "UI Primitives Docs",
-    "description": "Interactive usage examples of primitive components under src/components/ui/.",
-    "demo": "Live demo",
-    "usage": "Usage",
-    "accordionTitle": "Accordion",
-    "accordionDescription": "Vertical/horizontal accordion built on Ark UI with automatic accessibility and open/close animation.",
-    "demoHorizontal": "Live demo (horizontal)",
-    "avatarTitle": "Avatar",
-    "avatarDescription": "Circular profile image built on Ark UI with automatic fallback initials when the image is missing or fails to load.",
-    "checkboxTitle": "Checkbox",
-    "checkboxDescription": "Checkbox built on Ark UI with checked, unchecked, and indeterminate states plus automatic accessibility.",
-    "checkboxLabel": "Accept terms and conditions",
-    "checkboxLabelDefault": "Checked by default",
-    "checkboxLabelIndeterminate": "Partially selected",
-    "checkboxLabelDisabled": "Not available",
-    "checkboxGroupTitle": "Checkbox Group",
-    "comboboxTitle": "Combobox",
-    "comboboxDescription": "Combobox built on Ark UI combining a select and an input with client-side search filtering.",
-    "comboboxLabel": "Framework",
-    "comboboxEmpty": "No results found",
-    "comboboxGroupTitle": "Combobox (Grouped)",
-    "comboboxGroupDescription": "Combobox with items grouped by category using the groupBy prop.",
-    "comboboxMultipleTitle": "Combobox (Multiple)",
-    "comboboxMultipleDescription": "Combobox with multiple selection; the popover stays open while picking several options.",
-    "devOnlyNotice": "This page is only available in local development (pnpm dev) and is not deployed to servers."
   }
 }

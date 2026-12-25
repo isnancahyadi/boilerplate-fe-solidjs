@@ -9,26 +9,19 @@ Primitif avatar berbasis **Ark UI** (`@ark-ui/solid/avatar`) + Tailwind v4 + CVA
 
 ## Props Lokal Wrapper
 
-| Prop       | Tipe                    | Default     | Deskripsi                                                            |
-| :--------- | :---------------------- | :---------- | :------------------------------------------------------------------- |
-| `src`      | `string`                | `undefined` | URL sumber gambar avatar.                                            |
-| `alt`      | `string`                | `"avatar"`  | Teks alternatif gambar (di-set default oleh wrapper).                |
-| `fallback` | `string \| JSX.Element` | `undefined` | Konten fallback (mis. inisial nama) saat gambar kosong/gagal dimuat. |
-| `classes`  | `AvatarClass`           | `{}`        | Override class per part: `root`, `fallback`, `image`.                |
+> `src`, `alt`, `fallback` & `classes` adalah props custom wrapper; props lainnya (passthrough `AvatarArk.RootBaseProps`) diteruskan langsung ke `Avatar.Root`.
+
+| Prop             | Tipe                                     | Default     | Wajib | Deskripsi                                                                    |
+| :--------------- | :--------------------------------------- | :---------- | :---- | :--------------------------------------------------------------------------- |
+| `src`            | `string`                                 | `undefined` | Tidak | URL sumber gambar avatar.                                                    |
+| `alt`            | `string`                                 | `"avatar"`  | Tidak | Teks alternatif gambar (di-set default oleh wrapper).                        |
+| `fallback`       | `string \| JSX.Element`                  | `undefined` | Tidak | Konten fallback (mis. inisial nama) saat gambar kosong/gagal dimuat.         |
+| `classes`        | `AvatarClass`                            | `{}`        | Tidak | Override class per part: `root`, `fallback`, `image`.                        |
+| `asChild`        | `(props: ParentProps<'div'>) => Element` | `undefined` | Tidak | Render elemen anak sebagai elemen default, menggabungkan props dan perilaku. |
+| `ids`            | `ElementIds`                             | `undefined` | Tidak | Id elemen dalam avatar. Berguna untuk komposisi.                             |
+| `onStatusChange` | `(details: StatusChangeDetails) => void` | `undefined` | Tidak | Callback saat status loading gambar berubah (`loading`, `loaded`, `error`).  |
 
 > **Default perilaku**: ukuran root `size-12` (3rem), latar `bg-surface-tertiary`, teks fallback otomatis `uppercase`. Teks fallback yang berupa `string` dirender apa adanya — tulis inisial (mis. `"AR"`) agar sesuai gaya kapital.
-
----
-
-## Props Ark UI Root (diteruskan ke `Avatar.Root`)
-
-Semua props di bawah ini adalah bagian dari `AvatarArk.RootBaseProps` dan diteruskan langsung ke `Avatar.Root` (dikutip dari dokumentasi Ark UI):
-
-| Prop             | Tipe                                     | Default     | Deskripsi                                                                    |
-| :--------------- | :--------------------------------------- | :---------- | :--------------------------------------------------------------------------- |
-| `asChild`        | `(props: ParentProps<'div'>) => Element` | `undefined` | Render elemen anak sebagai elemen default, menggabungkan props dan perilaku. |
-| `ids`            | `ElementIds`                             | `undefined` | Id elemen dalam avatar. Berguna untuk komposisi.                             |
-| `onStatusChange` | `(details: StatusChangeDetails) => void` | `undefined` | Callback saat status loading gambar berubah (`loading`, `loaded`, `error`).  |
 
 **Data attributes**: `data-scope="avatar"`, `data-part` (`root` / `image` / `fallback`), `data-state` pada `image` (`"visible" | "hidden"`) dan `fallback` (`"hidden" | "visible"`).
 

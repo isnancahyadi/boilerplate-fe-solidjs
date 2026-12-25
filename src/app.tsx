@@ -21,7 +21,7 @@ export default function App() {
   });
 
   // Hoist di luar JSX agar Rollup bisa membuang import docs saat DEV=false (DCE statis)
-  const DocsRoute = import.meta.env.DEV ? lazy(() => import("~/features/ui-docs")) : undefined;
+  const DocsRoute = import.meta.env.DEV ? lazy(() => import("~/features/ui-docs/index")) : undefined;
 
   return (
     <Router
@@ -38,7 +38,12 @@ export default function App() {
       )}
     >
       <FileRoutes />
-      {import.meta.env.DEV && DocsRoute && <Route path="/docs/ui" component={DocsRoute} />}
+      {import.meta.env.DEV && DocsRoute && (
+        <>
+          <Route path="/docs/ui" component={DocsRoute} />
+          <Route path="/docs/ui/:component" component={DocsRoute} />
+        </>
+      )}
     </Router>
   );
 }

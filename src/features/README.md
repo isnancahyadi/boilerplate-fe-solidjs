@@ -11,7 +11,8 @@ src/features/[nama-fitur]/
 ├── components/          # Komponen antarmuka spesifik fitur ini
 │   ├── [Fitur]List.tsx  # Tampilan tabel / grid data
 │   ├── [Fitur]Detail.tsx# Tampilan detail data
-│   └── form/            # Formulir CUD ([fitur].form.tsx & [fitur].validation.ts)
+│   ├── form/            # Formulir CUD ([fitur].form.tsx & [fitur].validation.ts)
+│   └── [sub-komponen]/  # Partisi UI pendukung yang diekstrak khusus untuk kebutuhan fitur ini
 ├── hooks/               # Custom SolidJS hooks lokal KHUSUS untuk fitur ini saja
 ├── lib/                 # Utilitas lokal & pola data API 3 lapis
 │   ├── constant.ts      # Konstanta lokal fitur (opsi status, tab, dll.)

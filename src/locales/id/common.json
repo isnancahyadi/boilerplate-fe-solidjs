@@ -33,32 +33,5 @@
     "actions": "Aksi",
     "date": "Tanggal",
     "noData": "Tidak ada data tersedia"
-  },
-  "uiDocs": {
-    "title": "Dokumentasi Primitif UI",
-    "description": "Contoh penggunaan interaktif komponen primitif di src/components/ui/.",
-    "demo": "Demo langsung",
-    "usage": "Cara pakai",
-    "accordionTitle": "Accordion",
-    "accordionDescription": "Accordion vertical/horizontal berbasis Ark UI dengan aksesibilitas dan animasi buka/tutup otomatis.",
-    "demoHorizontal": "Demo langsung (horizontal)",
-    "avatarTitle": "Avatar",
-    "avatarDescription": "Gambar profil bulat berbasis Ark UI dengan fallback inisial otomatis saat gambar kosong atau gagal dimuat.",
-    "checkboxTitle": "Checkbox",
-    "checkboxDescription": "Checkbox berbasis Ark UI dengan state checked, unchecked, dan indeterminate plus aksesibilitas otomatis.",
-    "checkboxLabel": "Terima syarat & ketentuan",
-    "checkboxLabelDefault": "Ter-check secara default",
-    "checkboxLabelIndeterminate": "Sebagian terpilih",
-    "checkboxLabelDisabled": "Tidak tersedia",
-    "checkboxGroupTitle": "Checkbox Group",
-    "comboboxTitle": "Combobox",
-    "comboboxDescription": "Combobox berbasis Ark UI yang menggabungkan select dan input dengan filter pencarian client-side.",
-    "comboboxLabel": "Framework",
-    "comboboxEmpty": "Tidak ada hasil",
-    "comboboxGroupTitle": "Combobox (Tergrup)",
-    "comboboxGroupDescription": "Combobox dengan item dikelompokkan per kategori memakai prop groupBy.",
-    "comboboxMultipleTitle": "Combobox (Multipel)",
-    "comboboxMultipleDescription": "Combobox dengan selection ganda; popover tetap terbuka saat memilih beberapa opsi.",
-    "devOnlyNotice": "Halaman ini hanya tersedia di pengembangan lokal (pnpm dev) dan tidak di-deploy ke server."
   }
 }
